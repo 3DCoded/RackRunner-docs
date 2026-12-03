@@ -1,0 +1,8 @@
+[project]
+name = "rackrunner-docs"
+version = "0.1.0"
+description = "RackRunner documentation site"
+requires-python = ">=3.11"
+dependencies = [
+    "zensical>=0.1.4",
+]

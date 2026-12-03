@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://rack.3dcoded.xyz/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/future-plans/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/getting-started/configuration/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/getting-started/hardware-assembly/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/getting-started/software-installation/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/getting-started/tip-cutting/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/how-it-works/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/klipperscreen/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/reference/config/</loc>
+      </url>
+      <url>
+        <loc>https://rack.3dcoded.xyz/reference/gcode/</loc>
+      </url>
+</urlset>
