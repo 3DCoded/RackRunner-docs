@@ -19,7 +19,7 @@
 | `drop_release_speed` | float | `10` | No | Speed for releasing a tool gate in mm/s. |
 | `nozzle_load_speed` | float | `30` | No | Speed to load filament to the nozzle in mm/s. |
 | `nozzle_unload_speed` | float | `30` | No | Speed to unload filament from the nozzle in mm/s. |
-| `nozzle_unload_dist` | float | `30` | No | Distance in mm to retract filament from the nozzle during unload. |
+| `nozzle_unload_dist` | float | `0` | No | Distance in mm to retract filament from the nozzle during unload. Usually set to 0 since tip cutting already retracts the tip. |
 | `pre_unload_macro` | str | `None` | No | G-code macro to run before unloading (e.g. `RR_CUT`). |
 | `residual_filament` | float | `0` | No | Residual filament length in mm after cutting (used to adjust load distance). |
 | `rack_y` | float | `None` | Yes | Y coordinate of the rack. |

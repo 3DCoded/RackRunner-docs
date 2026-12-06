@@ -47,9 +47,10 @@ toolhead_sensor_to_nozzle: 0
 #   Speed to load filament to the nozzle in mm/s. The default is 30.
 #nozzle_unload_speed: 30
 #   Speed to unload filament from the nozzle in mm/s. The default is 30.
-#nozzle_unload_dist: 30
+#nozzle_unload_dist: 0
 #   Distance in mm to retract filament from the nozzle during unload.
-#   The default is 30.
+#   This is usually 0.
+#   The default is 0.
 #pre_unload_macro: RR_CUT
 #   G-code macro to run before unloading. The default is empty (no macro).
 #residual_filament: 0
