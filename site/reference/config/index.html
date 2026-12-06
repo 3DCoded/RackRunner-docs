@@ -1289,6 +1289,13 @@
 <td style="text-align: left;">X offset to move when picking up or dropping off.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>skip_safe_y_between_rack_dock</code></td>
+<td style="text-align: left;">bool</td>
+<td style="text-align: left;"><code>False</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">If <code>True</code>, skip the Y-safe move between rack and dock. After picking up a gate, the gantry is left at the greater of <code>dock_y</code> and <code>rack_y</code> instead of <code>safe_y</code>. Drop-off is unaffected.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>spoolman_id</code></td>
 <td style="text-align: left;">int</td>
 <td style="text-align: left;"><code>None</code></td>
@@ -1341,6 +1348,7 @@
 <li><code>dock_y</code></li>
 <li><code>dock_x_move</code></li>
 <li><code>spoolman_id</code></li>
+<li><code>skip_safe_y_between_rack_dock</code></li>
 </ul>
 
 

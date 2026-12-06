@@ -24,6 +24,12 @@ Now that you're done with the hardware side of RackRunner, it's time to install 
     sudo service klipper restart
     ```
 
+Include RackRunner configuration in your printer's `printer.cfg`.
+
+```ini
+[include RackRunner/main.cfg]
+```
+
 This includes `main.cfg`, which in turn includes `motion.cfg` and `cut.cfg`.
 
 ## Configuring Filament Sensors

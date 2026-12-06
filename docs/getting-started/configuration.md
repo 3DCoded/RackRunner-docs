@@ -86,6 +86,10 @@ dock_y: 0
 #   Y coordinate of the tool's dock.
 #dock_x_move: 0
 #   X offset to move when picking up or dropping off.
+#skip_safe_y_between_rack_dock: False
+#   Set to True to skip the Y-safe move between rack and dock.
+#   After picking up a gate, the gantry is left at the greater of
+#   dock_y and rack_y instead of safe_y.
 #spoolman_id: 1
 #   Optional Spoolman ID for this tool.
 

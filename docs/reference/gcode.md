@@ -17,7 +17,7 @@ RackRunner registers several G-code commands for controlling tool selection, fil
 | `RR_DESELECT` | | Rack-unload the current tool's filament and drop it off at its dock. |
 | `RR_LOAD_NOZZLE` | | Load the currently selected tool's filament from its current position to the nozzle. |
 | `RR_UNLOAD_NOZZLE` | | Unload the currently selected tool's filament from the nozzle using `nozzle_unload_dist`. |
-| `RR_STATUS` | `PARAMS=<0\|1>`, `STATS=<0\|1>` | Display current status (selected tool, loaded state, nozzle distance). Set `PARAMS=1` to also display parameters; `STATS=1` to display swap statistics. |
+| `RR_STATUS` | `PARAMS=<0\|1>`, `STATS=<0\|1>`, `TOOL=<n>` | Display current status (selected tool, loaded state, nozzle distance). Set `PARAMS=1` to also display parameters; `STATS=1` to display swap statistics. `TOOL=<n>` selects a specific tool's parameters (use `TOOL=-1` for global parameters). |
 
 ## State & Parameter Commands
 

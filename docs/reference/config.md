@@ -45,6 +45,7 @@ Each tool (e.g., `[rackrunner 0]`, `[rackrunner 1]`) inherits parameters from `[
 | `dock_x` | float | `None` | Yes | X coordinate of the tool's dock. |
 | `dock_y` | float | `None` | Yes | Y coordinate of the tool's dock. |
 | `dock_x_move` | float | `None` | Yes | X offset to move when picking up or dropping off. |
+| `skip_safe_y_between_rack_dock` | bool | `False` | No | If `True`, skip the Y-safe move between rack and dock. After picking up a gate, the gantry is left at the greater of `dock_y` and `rack_y` instead of `safe_y`. Drop-off is unaffected. |
 | `spoolman_id` | int | `None` | No | Optional Spoolman ID for this tool. |
 
 ## Sensor expressions (`load_expr` / `unload_expr`)
@@ -98,3 +99,4 @@ The following parameters are editable at runtime:
 - `dock_y`
 - `dock_x_move`
 - `spoolman_id`
+- `skip_safe_y_between_rack_dock`
