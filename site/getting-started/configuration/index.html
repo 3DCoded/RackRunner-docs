@@ -613,6 +613,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Figuring Out Coordinates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rack-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rack coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safe-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Safe coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dock-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dock coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -916,6 +955,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Figuring Out Coordinates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rack-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rack coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safe-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Safe coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dock-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dock coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1098,7 +1176,21 @@
 </span><span id="__span-0-91"><a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a><span class="c1">#spoolman_id: 2</span>
 </span></code></pre></div>
 <h2 id="figuring-out-coordinates">Figuring Out Coordinates<a class="headerlink" href="#figuring-out-coordinates" title="Permanent link">&para;</a></h2>
-<p>TODO</p>
+<div class="admonition tip">
+<p class="admonition-title">Pictures coming soon</p>
+</div>
+<p>Begin by homing your printer.</p>
+<h3 id="rack-coordinates">Rack coordinates<a class="headerlink" href="#rack-coordinates" title="Permanent link">&para;</a></h3>
+<p>Put the first gate (T0) on the toolhead and using KlipperScreen or another interface, move the toolhead until the gate's gear moves to positions 1 and 2, shown in the image.</p>
+<p><img alt="" src="/assets/img/rackcoords.png" /></p>
+<p>Position 1 is the unload position. Set <code>rack_unload_x</code> to the X coordinate and <code>rack_y</code> to the Y coordinate of the toolhead. Position 2 is the load position. Set <code>rack_load_x</code> to the X coordinate of the toolhead.</p>
+<h3 id="safe-coordinates">Safe coordinates<a class="headerlink" href="#safe-coordinates" title="Permanent link">&para;</a></h3>
+<p>Keep the first gate (T0) on the toolhead and move the toolhead behind the gate of T1 as close to it in Y as possible. Move it 5mm further and set <code>safe_y</code> to the current Y coordinate. This sets the minimum Y coordinate for safe travel between the rack and the tool docks.</p>
+<p>If there is any obstruction on or near the bed (like a nozzle brush) that may collide in during a tool swap, set <code>safe_z</code> to the Z coordinate of the nozzle when it is clear of the obstruction. This sets the minimum Z height for all tool swap operations.</p>
+<h3 id="dock-coordinates">Dock coordinates<a class="headerlink" href="#dock-coordinates" title="Permanent link">&para;</a></h3>
+<p>Set these coordinates in each <code>[rackrunner &lt;n&gt;]</code> section for every tool gate.</p>
+<p>Keeping T0 on the toolhead, move the toolhead to the dock of T0. Ensure the the magnets are attracting each other and that the toolhead cannot go any further into the dock. Set <code>dock_x</code> and <code>dock_y</code> for the current tool to the current X and Y coordinates of the toolhead. </p>
+<p>Repeat for each gate, moving the toolhead to the dock of each gate and setting the coordinates in the corresponding <code>[rackrunner &lt;n&gt;]</code> section.</p>
 <p>Now you can move on to setting up <a href="../../klipperscreen/">KlipperScreen</a> and <a href="../tip-cutting/">Tip Cutting</a>.</p>
 
 

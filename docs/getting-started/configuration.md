@@ -102,6 +102,32 @@ dock_y: 0
 
 ## Figuring Out Coordinates
 
-TODO
+!!! tip "Pictures coming soon"
+
+Begin by homing your printer.
+
+### Rack coordinates
+
+Put the first gate (T0) on the toolhead and using KlipperScreen or another interface, move the toolhead until the gate's gear moves to positions 1 and 2, shown in the image.
+
+![](/assets/img/rackcoords.png)
+
+Position 1 is the unload position. Set `rack_unload_x` to the X coordinate and `rack_y` to the Y coordinate of the toolhead. Position 2 is the load position. Set `rack_load_x` to the X coordinate of the toolhead.
+
+### Safe coordinates
+
+Keep the first gate (T0) on the toolhead and move the toolhead behind the gate of T1 as close to it in Y as possible. Move it 5mm further and set `safe_y` to the current Y coordinate. This sets the minimum Y coordinate for safe travel between the rack and the tool docks.
+
+If there is any obstruction on or near the bed (like a nozzle brush) that may collide in during a tool swap, set `safe_z` to the Z coordinate of the nozzle when it is clear of the obstruction. This sets the minimum Z height for all tool swap operations.
+
+### Dock coordinates
+
+Set these coordinates in each `[rackrunner <n>]` section for every tool gate.
+
+Keeping T0 on the toolhead, move the toolhead to the dock of T0. Ensure the the magnets are attracting each other and that the toolhead cannot go any further into the dock. Set `dock_x` and `dock_y` for the current tool to the current X and Y coordinates of the toolhead. 
+
+Repeat for each gate, moving the toolhead to the dock of each gate and setting the coordinates in the corresponding `[rackrunner <n>]` section.
+
+
 
 Now you can move on to setting up [KlipperScreen](../klipperscreen.md) and [Tip Cutting](tip-cutting.md).
