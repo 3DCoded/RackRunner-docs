@@ -41,7 +41,7 @@ RackRunner is designed primarily for those wanting a 2 or 3-filament MMU. It's d
 
 ## Credits
 
-This project was partially inspired by the [StealthChanger](https://stealthchanger.com) toolchanger and its passive mechanism and filament changers like the [3MS](https://3ms.3dcoded.xyz). While this project is completely designed from scratch, both of these projects served as inspiration for the hybrid MMU-toolchanger concept that became RackRunner.
+This project was partially inspired by the [StealthChanger](https://stealthchanger.com) toolchanger and its passive mechanism and active filament changers like the [3MS](https://3ms.3dcoded.xyz). While this project is completely designed from scratch, both of these projects served as inspiration for the hybrid MMU-toolchanger concept that became RackRunner.
 
 ## License
 

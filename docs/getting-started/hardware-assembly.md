@@ -113,4 +113,24 @@ Repeat for each gate (one per filament).
 
 ## Manual Tests
 
-TODO
+!!! warning "This section is a work in progress"
+
+### Pickup and Dropoff
+
+TODO pictures
+
+1. Disable motors (`M84`)
+1. Manually move the toolhead to behind the T0 and pick it up using the motions shown below. By the end, the gate should be held firmly by the toolhead and the magnet should be aligning their filament holes together.
+    ![](/assets/img/pickupdiagram.png)
+1. Manually move the toolhead to drop off the gate into its dock using the motions shown below. The magnets should hold it firmly in place.
+    ![](/assets/img/dropoffdiagram.png)
+1. Repeat for each gate, ensuring that the toolhead can pick up and drop off each gate without issue.
+
+### Rack Loading and Unloading
+
+1. Disable motors (`M84`)
+1. Manually move the toolhead to pick up the T0.
+1. Manually move the toolhead to the right side of the rack. Then, move the toolhead along the rack to the left. The filament should be pulled in to the gate and you should see the extruder sensor trigger (if configured).
+1. Move the toolhead away from the rack.
+1. Manually move the toolhead to the left side of the rack. Then, move the toolhead along the rack to the right. The filament should be pushed out of the gate and you should see the extruder sensor un-trigger (if configured).
+1. Repeat for each gate, ensuring that the toolhead can load and unload filament from each gate without issue.

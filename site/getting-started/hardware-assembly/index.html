@@ -657,6 +657,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Manual Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pickup-and-dropoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pickup and Dropoff
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rack-loading-and-unloading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rack Loading and Unloading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1135,6 +1163,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Manual Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pickup-and-dropoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pickup and Dropoff
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rack-loading-and-unloading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rack Loading and Unloading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1413,7 +1469,28 @@
 <li>Place the gates in their docks and ensure the magnets hold them firmly.</li>
 </ol>
 <h2 id="manual-tests">Manual Tests<a class="headerlink" href="#manual-tests" title="Permanent link">&para;</a></h2>
-<p>TODO</p>
+<div class="admonition warning">
+<p class="admonition-title">This section is a work in progress</p>
+</div>
+<h3 id="pickup-and-dropoff">Pickup and Dropoff<a class="headerlink" href="#pickup-and-dropoff" title="Permanent link">&para;</a></h3>
+<p>TODO pictures</p>
+<ol>
+<li>Disable motors (<code>M84</code>)</li>
+<li>Manually move the toolhead to behind the T0 and pick it up using the motions shown below. By the end, the gate should be held firmly by the toolhead and the magnet should be aligning their filament holes together.
+    <img alt="" src="/assets/img/pickupdiagram.png" /></li>
+<li>Manually move the toolhead to drop off the gate into its dock using the motions shown below. The magnets should hold it firmly in place.
+    <img alt="" src="/assets/img/dropoffdiagram.png" /></li>
+<li>Repeat for each gate, ensuring that the toolhead can pick up and drop off each gate without issue.</li>
+</ol>
+<h3 id="rack-loading-and-unloading">Rack Loading and Unloading<a class="headerlink" href="#rack-loading-and-unloading" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Disable motors (<code>M84</code>)</li>
+<li>Manually move the toolhead to pick up the T0.</li>
+<li>Manually move the toolhead to the right side of the rack. Then, move the toolhead along the rack to the left. The filament should be pulled in to the gate and you should see the extruder sensor trigger (if configured).</li>
+<li>Move the toolhead away from the rack.</li>
+<li>Manually move the toolhead to the left side of the rack. Then, move the toolhead along the rack to the right. The filament should be pushed out of the gate and you should see the extruder sensor un-trigger (if configured).</li>
+<li>Repeat for each gate, ensuring that the toolhead can load and unload filament from each gate without issue.</li>
+</ol>
 
 
 
