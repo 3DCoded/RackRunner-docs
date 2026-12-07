@@ -100,6 +100,8 @@ dock_y: 0
 #spoolman_id: 2
 ```
 
+See [Calibration](calibration.md) for instructions on how to determine `load_expr`, `unload_expr`, and `extruder_to_toolhead_dist` .
+
 ## Figuring Out Coordinates
 
 !!! tip "Pictures coming soon"

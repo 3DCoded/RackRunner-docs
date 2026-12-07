@@ -19,6 +19,7 @@ nav = [
     { "Extruder Mounts" = "getting-started/extruder-mounts.md" },
     { "Software Installation" = "getting-started/software-installation.md" },
     { "Configuration" = "getting-started/configuration.md"},
+    { "Calibration" = "getting-started/calibration.md" },
     { "Tip Cutting" = "getting-started/tip-cutting.md" }
   ]},
   { "How It Works" = "how-it-works.md" },
