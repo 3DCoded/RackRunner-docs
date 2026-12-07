@@ -16,6 +16,7 @@ nav = [
   { "Home" = "index.md" },
   { "Getting Started" = [
     { "Hardware Assembly" = "getting-started/hardware-assembly.md" },
+    { "Extruder Mounts" = "getting-started/extruder-mounts.md" },
     { "Software Installation" = "getting-started/software-installation.md" },
     { "Configuration" = "getting-started/configuration.md"},
     { "Tip Cutting" = "getting-started/tip-cutting.md" }

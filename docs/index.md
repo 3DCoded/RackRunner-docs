@@ -32,6 +32,7 @@ RackRunner is designed primarily for those wanting a 2 or 3-filament MMU. It's d
 - [Hardware Assembly](getting-started/hardware-assembly.md)
 - [Software Installation](getting-started/software-installation.md)
 - [Configuration Guide](getting-started/configuration.md)
+- [Extruder Mounts](getting-started/extruder-mounts.md)
 - [Tip Cutting](getting-started/tip-cutting.md)
 - [KlipperScreen](klipperscreen.md)
 - [G-Code Commands](reference/gcode.md)
