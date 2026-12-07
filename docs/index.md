@@ -16,7 +16,7 @@ Practically every MMU up to this point has used motors to drive filament. This a
 
 ## Who Is This For?
 
-RackRunner is designed primarily for those wanting a 2 or 3-filament MMU. It's designed around a Voron Trident but can be adapted to the Voron 2.4 or other printers (full CAD is provided).
+RackRunner is designed primarily for those wanting a 2 or 3-filament MMU and are ok with losing some print area off the front of their printer. It's designed around a Voron Trident but can be adapted to the Voron 2.4 or other printers (full CAD is provided).
 
 ## Features
 
