@@ -3,8 +3,6 @@
 RackRunner provides a KlipperScreen panel for controlling filament swapping from the touchscreen.
 
 ![](/assets/ks/main.png)
-![](/assets/ks/calibration.png)
-![](/assets/ks/fix.png)
 
 ## Installation
 
