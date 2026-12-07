@@ -19,7 +19,7 @@ Clone RackRunner fork of KlipperScreen:
 
 ```sh
 cd ~
-git clone https://github.com/3DCoded/KlipperScreen-RackRunner.git KlipperScreen
+git clone https://github.com/3DCoded/RackRunner-KlipperScreen.git KlipperScreen
 ```
 
 Restart KlipperScreen:
