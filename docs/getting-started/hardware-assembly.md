@@ -44,8 +44,8 @@ Rack and Toolhead BOM:
 | --------------------- | -------- | --------------------------------- | ---------------------------------------------------- |
 | M3x6mm SHCS           | 4        |                                   | These may be longer if you use rack mount extenders  |
 | Heat Set Insert       | 4        | [Amazon](https://a.co/d/03fKs8TA) | Voron spec (3x5x4). You probably already have these. |
-| M5x8 BHCS             | 2        | [Amazon](https://a.co/d/0hcUOtTx) | Mounts the rack mount to the printer frame           |
-| M5 roll-in T nut 2020 | 2        |                                   |                                                      |
+| M5x8 BHCS             | 2        |                                   | Mounts the rack mount to the printer frame           |
+| M5 roll-in T nut 2020 | 2        | [Amazon](https://a.co/d/0hcUOtTx) |                                                      |
 | 6x3mm cylinder magnet | 1        | https://a.co/d/0dm2lIQx           | Holds the gate to the toolhead                       |
 
 ## Printed Parts
