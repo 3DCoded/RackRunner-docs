@@ -32,7 +32,7 @@ Per gate/dock combo:
 | M3x8 Set screw        | 1        | [Aliexpress](https://www.aliexpress.us/item/3256806539802800.html) | Secures the outer gear to the shaft                                                                      |
 | Zip tie               | 2+       |                                                                    | No wires! This is the tensioning mechanism. Yes this holds up for longer than you may think.             |
 | M5x8mm BHCS           | 2        |                                                                    | Mounts the dock to the printer frame                                                                     |
-| M5 roll-in nut 2020   | 2        |                                                                    |                                                                                                          |
+| M5 roll-in T nut 2020 | 2        | [Amazon](https://a.co/d/0hcUOtTx)                                  |                                                                                                          |
 | M3x8mm SHCS           | 2        |                                                                    | Dock assembly                                                                                            |
 | 6x3mm cylinder magnet | 3        | [Amazon](https://a.co/d/0dm2lIQx)                                  | Holds the gate in the dock and to the toolhead                                                           |
 
@@ -44,8 +44,8 @@ Rack and Toolhead BOM:
 | --------------------- | -------- | --------------------------------- | ---------------------------------------------------- |
 | M3x6mm SHCS           | 4        |                                   | These may be longer if you use rack mount extenders  |
 | Heat Set Insert       | 4        | [Amazon](https://a.co/d/03fKs8TA) | Voron spec (3x5x4). You probably already have these. |
-| M5x8 BHCS             | 2        |                                   | Mounts the rack mount to the printer frame           |
-| M5 roll-in nut 2020   | 2        |                                   |                                                      |
+| M5x8 BHCS             | 2        | [Amazon](https://a.co/d/0hcUOtTx) | Mounts the rack mount to the printer frame           |
+| M5 roll-in T nut 2020 | 2        |                                   |                                                      |
 | 6x3mm cylinder magnet | 1        | https://a.co/d/0dm2lIQx           | Holds the gate to the toolhead                       |
 
 ## Printed Parts
@@ -91,14 +91,15 @@ Pictures coming soon:tm:
 3. Install 1x cylinder magnet on the bottom of the gate so that it attracts the toolhead magnet.
 4. Thread the 5mm shaft through the gate with the inner gear in the middle with the two MR115-2RS bearings on the sides.
 
-    !!! warning "Make sure the inner gear is oriented so that the indented teeth are aligned with the filament path."
+   !!! warning "Make sure the inner gear is oriented so that the indented teeth are aligned with the filament path."
 
-    ![](/assets/img/gateshaftcad.png)
+   ![](/assets/img/gateshaftcad.png)
+
 5. Install a heat set insert into the outer gear and secure it to the shaft with an M3x8 set screw.
 6. Route two zip ties through the gate around the bearings to tension the shaft. For now these should be very loose, just enough to keep the shaft from falling out.
 7. Insert a scrap of filament through the gate and evenly tension the zip ties, checking that the shaft spins with only a little resistance, while keeping a firm grip on the filament. When you're satisfied, trim the end of the zip ties.
 
-    ![](/assets/img/ziptie.jpg)
+   ![](/assets/img/ziptie.jpg)
 
 Repeat for each gate (one per filament).
 
@@ -124,9 +125,9 @@ TODO pictures
 
 1. Disable motors (`M84`)
 1. Manually move the toolhead to behind the T0 and pick it up using the motions shown below. By the end, the gate should be held firmly by the toolhead and the magnet should be aligning their filament holes together.
-    ![](/assets/img/pickupdiagram.png)
+   ![](/assets/img/pickupdiagram.png)
 1. Manually move the toolhead to drop off the gate into its dock using the motions shown below. The magnets should hold it firmly in place.
-    ![](/assets/img/dropoffdiagram.png)
+   ![](/assets/img/dropoffdiagram.png)
 1. Repeat for each gate, ensuring that the toolhead can pick up and drop off each gate without issue.
 
 ### Rack Loading and Unloading
