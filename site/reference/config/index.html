@@ -875,6 +875,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#debug-swap-statistics-debug_stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Debug Swap Statistics (<code>debug_stats</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tool-sections-rackrunner-n" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -995,6 +1006,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Main Section (<code>[rackrunner]</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debug-swap-statistics-debug_stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Debug Swap Statistics (<code>debug_stats</code>)
       </span>
     </span>
   </a>
@@ -1132,6 +1154,13 @@
 <td style="text-align: left;"><code>0</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">Logging level (<code>0</code> = log everything, higher values log less).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>debug_stats</code></td>
+<td style="text-align: left;">bool</td>
+<td style="text-align: left;"><code>False</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Enable extra swap timing that breaks down time spent waiting, split by load and unload. See <a href="#debug-swap-statistics-debug_stats">Debug Swap Statistics</a>. Requires a restart to take effect.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>extruder_sensor</code></td>
@@ -1326,6 +1355,38 @@
 </table>
 <p>* At least one of <code>extruder_sensor</code> or <code>toolhead_sensor</code> must be specified.<br />
 ** Required when both sensors are specified.</p>
+<h2 id="debug-swap-statistics-debug_stats">Debug Swap Statistics (<code>debug_stats</code>)<a class="headerlink" href="#debug-swap-statistics-debug_stats" title="Permanent link">&para;</a></h2>
+<p>Set <code>debug_stats: True</code> in <code>[rackrunner]</code> (requires a restart) to additionally track how long a swap spends <em>waiting</em>, broken up by load and unload. This is mainly useful for tuning <code>sensor_delay</code> and seeing where swap time goes. When disabled (the default) there is no timing overhead and no change to the statistics output.</p>
+<p>Each load/unload phase reports three wait categories:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sensor dwell</code></td>
+<td style="text-align: left;">Time in <code>sensor_delay</code> dwells given to sensors to stabilize (<code>query_sensor</code> / <code>get_distance_past</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sensor retry</code></td>
+<td style="text-align: left;">Time in the short 0.1 s dwells used to re-check a sensor that did not report the expected state (sensor noise filtering).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wait moves</code></td>
+<td style="text-align: left;">Time blocked in <code>wait_moves()</code> waiting for queued rack/extruder motion to finish. This is mostly motion time, not idle time.</td>
+</tr>
+</tbody>
+</table>
+<p>Categories include a count of how many waits occurred (e.g. <code>sensor dwell 1.50s (x3)</code>) plus a total. Values appear:</p>
+<ul>
+<li>In the swap statistics printed when a swap completes (latest and running average, per phase).</li>
+<li>In <code>RR_STATUS STATS=1</code> as average load/unload wait lines.</li>
+<li>In the <code>stats</code> object returned by <code>get_status</code> (<code>averages</code>, per-swap <code>history</code> entries, and the in-progress <code>current_waits</code> snapshot), persisted alongside the existing swap stats.</li>
+</ul>
+<p>For operations run outside a full swap (e.g. <code>RR_SELECT</code>, <code>RR_DESELECT</code>, <code>TNONE</code>, and the calibration estimates), the waits for that load/unload operation are logged as a <code>Debug waits (load|unload): ...</code> line when the operation finishes instead of being added to swap history.</p>
 <h2 id="tool-sections-rackrunner-n">Tool Sections (<code>[rackrunner &lt;n&gt;]</code>)<a class="headerlink" href="#tool-sections-rackrunner-n" title="Permanent link">&para;</a></h2>
 <p>Each tool (e.g., <code>[rackrunner 0]</code>, <code>[rackrunner 1]</code>) inherits parameters from <code>[rackrunner]</code> but can override them or specify tool-specific settings:</p>
 <table>

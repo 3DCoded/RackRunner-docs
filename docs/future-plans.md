@@ -12,6 +12,7 @@ These are features and improvements planned for future updates of RackRunner.
 ## Hardware
 
 - **Printer-specific mounts** — Brackets for additional printers.
+- **TPU Testing** - Since RackRunner minimizes the filament load/unload distance, it may be possible to use flexible filaments like TPU. **THIS IS UNTESTED**
 
 !!! tip "Have an idea for RackRunner?"
     Have an idea for RackRunner? Let me know on [Discord](https://discord.gg/ekqxDhdGCg).

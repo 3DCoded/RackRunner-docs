@@ -5,6 +5,7 @@
 | Parameter | Type | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `log_level` | int | `0` | No | Logging level (`0` = log everything, higher values log less). |
+| `debug_stats` | bool | `False` | No | Enable extra swap timing that breaks down time spent waiting, split by load and unload. See [Debug Swap Statistics](#debug-swap-statistics-debug_stats). Requires a restart to take effect. |
 | `extruder_sensor` | str | `None` | Yes* | Name of the Klipper filament sensor object at the extruder (e.g. `filament_switch_sensor extruder`). |
 | `toolhead_sensor` | str | `None` | Yes* | Name of the Klipper filament sensor object at the toolhead. |
 | `extruder_to_toolhead_dist` | float | `None` | Yes** | Distance in mm between the extruder and toolhead sensors (required if both sensors are used). |
@@ -35,6 +36,26 @@
 
 \* At least one of `extruder_sensor` or `toolhead_sensor` must be specified.  
 \** Required when both sensors are specified.
+
+## Debug Swap Statistics (`debug_stats`)
+
+Set `debug_stats: True` in `[rackrunner]` (requires a restart) to additionally track how long a swap spends *waiting*, broken up by load and unload. This is mainly useful for tuning `sensor_delay` and seeing where swap time goes. When disabled (the default) there is no timing overhead and no change to the statistics output.
+
+Each load/unload phase reports three wait categories:
+
+| Category | Meaning |
+| :--- | :--- |
+| `sensor dwell` | Time in `sensor_delay` dwells given to sensors to stabilize (`query_sensor` / `get_distance_past`). |
+| `sensor retry` | Time in the short 0.1 s dwells used to re-check a sensor that did not report the expected state (sensor noise filtering). |
+| `wait moves` | Time blocked in `wait_moves()` waiting for queued rack/extruder motion to finish. This is mostly motion time, not idle time. |
+
+Categories include a count of how many waits occurred (e.g. `sensor dwell 1.50s (x3)`) plus a total. Values appear:
+
+- In the swap statistics printed when a swap completes (latest and running average, per phase).
+- In `RR_STATUS STATS=1` as average load/unload wait lines.
+- In the `stats` object returned by `get_status` (`averages`, per-swap `history` entries, and the in-progress `current_waits` snapshot), persisted alongside the existing swap stats.
+
+For operations run outside a full swap (e.g. `RR_SELECT`, `RR_DESELECT`, `TNONE`, and the calibration estimates), the waits for that load/unload operation are logged as a `Debug waits (load|unload): ...` line when the operation finishes instead of being added to swap history.
 
 ## Tool Sections (`[rackrunner <n>]`)
 

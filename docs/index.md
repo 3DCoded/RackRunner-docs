@@ -25,6 +25,7 @@ RackRunner is designed primarily for those wanting a 2 or 3-filament MMU and are
 - **KlipperScreen panel**: Touchscreen interface for tool selection, rack load/unload, nozzle load/unload, fix state, and sensor status display.
 - **Spoolman integration** (optional): Per-tool `spoolman_id` config notifies Spoolman of active spool on tool select/clear on deselect.
 - **Flexible Sensor Configuration**: Support for extruder sensor, toolhead sensor, or both. Sensor-relative positioning expressions (`load_expr`, `unload_expr`) for precise filament placement.
+- **No need for rewinder or buffer**: RackRunner minimizes the required filament load/unload length to the point where rewinders or filament buffers aren't necessary. You can use your existing spool holders just fine!
 
 ## Quick Links
 

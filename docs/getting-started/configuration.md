@@ -12,6 +12,11 @@ The following is a complete sample configuration. Copy it into your `printer.cfg
 #log_level: 0
 #   Logging level (0 = log everything, higher values log less).
 #   The default is 0.
+#debug_stats: False
+#   Track time spent waiting (sensor dwells, sensor retries, and waiting
+#   for queued motion) during swaps, broken up by load and unload.
+#   Results are shown in the swap stats output and RR_STATUS STATS=1.
+#   The default is False.
 extruder_sensor: filament_switch_sensor extruder
 #   Name of the Klipper filament sensor object at the extruder.
 #   Set to an empty value to disable the extruder sensor.
